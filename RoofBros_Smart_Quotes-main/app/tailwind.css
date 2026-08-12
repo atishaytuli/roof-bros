@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Apercu Pro Font Face Declarations */
+@font-face {
+  font-family: 'Apercu Pro';
+  src: url('/fonts/ApercuPro.woff2') format('woff2'), url('/fonts/ApercuPro.woff') format('woff'),
+    url('/fonts/ApercuPro.ttf') format('truetype'), url('/fonts/ApercuPro.eot') format('embedded-opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apercu Pro';
+  src: url('/fonts/ApercuPro-Italic.woff2') format('woff2'), url('/fonts/ApercuPro-Italic.woff') format('woff'),
+    url('/fonts/ApercuPro-Italic.ttf') format('truetype'),
+    url('/fonts/ApercuPro-Italic.eot') format('embedded-opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apercu Pro';
+  src: url('/fonts/ApercuPro-Medium.woff2') format('woff2'), url('/fonts/ApercuPro-Medium.woff') format('woff'),
+    url('/fonts/ApercuPro-Medium.ttf') format('truetype'),
+    url('/fonts/ApercuPro-Medium.eot') format('embedded-opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apercu Pro';
+  src: url('/fonts/ApercuPro-MediumItalic.woff2') format('woff2'),
+    url('/fonts/ApercuPro-MediumItalic.woff') format('woff'),
+    url('/fonts/ApercuPro-MediumItalic.ttf') format('truetype'),
+    url('/fonts/ApercuPro-MediumItalic.eot') format('embedded-opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apercu Pro';
+  src: url('/fonts/ApercuPro-Bold.woff2') format('woff2'), url('/fonts/ApercuPro-Bold.woff') format('woff'),
+    url('/fonts/ApercuPro-Bold.ttf') format('truetype'), url('/fonts/ApercuPro-Bold.eot') format('embedded-opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apercu Pro';
+  src: url('/fonts/ApercuPro-BoldItalic.woff2') format('woff2'), url('/fonts/ApercuPro-BoldItalic.woff') format('woff'),
+    url('/fonts/ApercuPro-BoldItalic.ttf') format('truetype'),
+    url('/fonts/ApercuPro-BoldItalic.eot') format('embedded-opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Apercu Pro Mono */
+@font-face {
+  font-family: 'Apercu Pro Mono';
+  src: url('/fonts/ApercuPro-Mono.woff2') format('woff2'), url('/fonts/ApercuPro-Mono.woff') format('woff'),
+    url('/fonts/ApercuPro-Mono.ttf') format('truetype'), url('/fonts/ApercuPro-Mono.eot') format('embedded-opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

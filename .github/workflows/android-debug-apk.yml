@@ -1,0 +1,65 @@
+name: Build debug APK
+
+# Builds an installable debug APK in the cloud so nobody needs a local
+# JDK / Android SDK / Android Studio. Download it from the run's Artifacts.
+#
+# Run it: GitHub → Actions → "Build debug APK" → Run workflow
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'RoofBros-Mobile-App-main/RoofBros-Mobile-App-main/**'
+      - '.github/workflows/android-debug-apk.yml'
+
+defaults:
+  run:
+    working-directory: RoofBros-Mobile-App-main/RoofBros-Mobile-App-main
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # RN 0.86 needs JDK 17
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # the runner already has the Android SDK; this just puts it on PATH
+      - uses: android-actions/setup-android@v3
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: RoofBros-Mobile-App-main/RoofBros-Mobile-App-main/package-lock.json
+
+      - run: npm ci
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+
+      - name: Build debug APK
+        run: |
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+
+      # The debug APK bundles JS, so it runs standalone AND can be pointed at a
+      # local Metro for live reload (see RUN-ON-DEVICE.md).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roofbros-debug-apk
+          path: RoofBros-Mobile-App-main/RoofBros-Mobile-App-main/android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+          if-no-files-found: error
